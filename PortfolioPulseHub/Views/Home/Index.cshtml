@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Portfolio Pulse Hub";
+}
+
+<div class="text-center my-4">
+    <h1 class="display-2">Portfolio Pulse Hub</h1>
+    <p class="lead">Keeping A Finger On The Market</p>
+    <hr class="my-4" />
+</div>
+
+<!-- ==================== NEWS WIDGETS ==================== -->
+<div class="container my-4">
+    <!-- Circle first -->
+    @await Component.InvokeAsync("LatestCRCLNews")
+
+    <!-- GE below it -->
+    @await Component.InvokeAsync("LatestGENews")
+</div>
+<!-- ==================================================================== -->
+
+<div class="text-center mt-4">
+    <a href="/GE" class="btn btn-primary btn-lg">📖 View Full GE News Page →</a>
+     <a href="/CRCL" class="btn btn-primary btn-lg ms-3">📖 View Full Circle News →</a>
+</div>

@@ -1,0 +1,32 @@
+@model List<GENewsItem>
+
+@{
+    ViewData["Title"] = "Circle (CRCL) News";
+}
+
+<div class="container my-4">
+    <h1 class="mb-4">📰 All Circle (CRCL) News</h1>
+
+    <div class="text-end mt-4">
+        <a href="/" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="@item.Url" target="_blank">@item.Headline</a>
+                        </h5>
+                        <p class="card-text">@item.Summary</p>
+                    </div>
+                    <div class="card-footer text-muted">
+                        @item.Source • @(new DateTime(1970, 1, 1).AddSeconds(item.Datetime).ToString("MMM dd, yyyy"))
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
