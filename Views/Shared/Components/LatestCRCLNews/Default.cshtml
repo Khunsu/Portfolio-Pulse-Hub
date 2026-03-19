@@ -1,0 +1,40 @@
+@model List<GENewsItem>
+
+@if (Model != null && Model.Any())
+{
+    <div class="mb-5">
+        <h4 class="mb-3">📰 Circle (CRCL) News</h4>
+
+        <div class="text-end mt-3">
+            <a href="/CRCL" class="btn btn-sm btn-outline-primary">View all CRCL news →</a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var item in Model.Take(6))
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="@item.Url" target="_blank" class="text-decoration-none">
+                                    @item.Headline
+                                </a>
+                            </h5>
+                            <p class="card-text small">@item.Summary</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 text-muted small">
+                            @item.Source • 
+                            @(new DateTime(1970, 1, 1).AddSeconds(item.Datetime).ToString("MMM dd"))
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+
+    </div>
+}
+else
+{
+    <p class="text-muted">No CRCL news right now — check your API key.</p>
+}
