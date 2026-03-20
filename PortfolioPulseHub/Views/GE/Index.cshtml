@@ -1,0 +1,35 @@
+@using PortfolioPulseHub.Models
+@model List<GENewsItem>
+
+@{
+    ViewData["Title"] = "Latest GE News";
+}
+
+<h1 class="mb-4">Latest General Electric (GE) News</h1>
+
+   <div class="text-end mt-4">
+        <a href="/" class="btn btn-secondary">← Back to Dashboard</a>
+   </div>
+
+@if (Model.Any())
+{
+    foreach (var item in Model)
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <a href="@item.Url" target="_blank">@item.Headline</a>
+                </h5>
+                <p class="card-text">@item.Summary</p>
+                <small class="text-muted">
+                    @item.Source • 
+                    @(new DateTime(1970, 1, 1).AddSeconds(item.Datetime).ToString("MMM dd, yyyy"))
+                </small>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <p>No news found right now. Check your Finnhub API key.</p>
+}
