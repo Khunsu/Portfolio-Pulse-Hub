@@ -13,7 +13,7 @@ Demonstrates clean MVC architecture, data fetching, and responsive UI.
   
 ##
 - ASP.NET Core MVC (C#)
-- .NET 8
+- .NET 10
 - Finnhub API
 - HTML/CSS/JavaScript + Bootstrap
 - Visual Studio 2022
